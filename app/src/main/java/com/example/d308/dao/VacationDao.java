@@ -1,5 +1,6 @@
 package com.example.d308.dao;
 
+import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
@@ -13,7 +14,10 @@ import java.util.List;
 @Dao
 public interface VacationDao {
     @Query("SELECT * FROM vacation")
-    List<Vacation> getAll();
+    LiveData<List<Vacation>> getAll();
+
+    @Query("SELECT * FROM vacation WHERE id = :id")
+    LiveData<Vacation> getById(int id);
 
     @Insert
     void insert(Vacation vacation);

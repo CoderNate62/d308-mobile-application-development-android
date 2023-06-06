@@ -19,6 +19,10 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".VacationDetailActivity"></activity>
+
+        <activity android:name=".VacationListActivity"></activity>
+
     </application>
 
 </manifest>

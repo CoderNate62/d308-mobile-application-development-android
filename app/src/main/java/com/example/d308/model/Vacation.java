@@ -2,6 +2,9 @@ package com.example.d308.model;
 
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
+import androidx.room.TypeConverters;
+
+import com.example.d308.util.Converters;
 
 import java.util.Date;
 
@@ -11,7 +14,11 @@ public class Vacation {
     private int id;
     private String title;
     private String hotel;
+
+    @TypeConverters(Converters.class)
     private Date startDate;
+
+    @TypeConverters(Converters.class)
     private Date endDate;
 
     // Room expects at least one constructor, and if more than one, then
