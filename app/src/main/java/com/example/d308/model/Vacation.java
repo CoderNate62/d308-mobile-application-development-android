@@ -14,7 +14,7 @@ public class Vacation {
     private Date startDate;
     private Date endDate;
 
-    // Room expects at least one constructor, and if you have more than one,
+    // Room expects at least one constructor, and if more than one, then
     // one of them must be without parameters.
     public Vacation(int id, String title, String hotel, Date startDate, Date endDate) {
         this.id = id;
@@ -69,4 +69,3 @@ public class Vacation {
         this.endDate = endDate;
     }
 }
-
