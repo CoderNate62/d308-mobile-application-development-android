@@ -8,7 +8,7 @@ import com.example.d308.util.Converters;
 
 import java.util.Date;
 
-@Entity
+@Entity(tableName = "vacation_table")
 public class Vacation {
     @PrimaryKey(autoGenerate = true)
     private int id;

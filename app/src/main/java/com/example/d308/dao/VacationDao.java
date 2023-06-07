@@ -13,10 +13,11 @@ import java.util.List;
 
 @Dao
 public interface VacationDao {
-    @Query("SELECT * FROM vacation")
+
+    @Query("SELECT * FROM vacation_table")
     LiveData<List<Vacation>> getAll();
 
-    @Query("SELECT * FROM vacation WHERE id = :id")
+    @Query("SELECT * FROM vacation_table WHERE id = :id")
     LiveData<Vacation> getById(int id);
 
     @Insert

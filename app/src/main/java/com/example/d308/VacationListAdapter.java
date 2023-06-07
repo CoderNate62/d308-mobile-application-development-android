@@ -1,5 +1,6 @@
 package com.example.d308;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -21,12 +22,14 @@ public class VacationListAdapter extends RecyclerView.Adapter<VacationListAdapte
         public TextView titleTextView;
         public TextView hotelTextView;
         public TextView datesTextView;
+        public View itemView;
 
         public VacationViewHolder(View view) {
             super(view);
             titleTextView = view.findViewById(R.id.title_text_view);
             hotelTextView = view.findViewById(R.id.hotel_text_view);
             datesTextView = view.findViewById(R.id.dates_text_view);
+            itemView = view;
         }
     }
 
@@ -45,6 +48,15 @@ public class VacationListAdapter extends RecyclerView.Adapter<VacationListAdapte
         holder.datesTextView.setText(
                 DateFormat.getDateInstance().format(vacation.getStartDate()) + " - " +
                         DateFormat.getDateInstance().format(vacation.getEndDate()));
+
+        holder.itemView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(v.getContext(), EditVacationActivity.class);
+                intent.putExtra("vacation_id", vacation.getId());
+                v.getContext().startActivity(intent);
+            }
+        });
     }
 
     @Override

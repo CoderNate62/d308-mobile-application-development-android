@@ -1,6 +1,9 @@
 package com.example.d308;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.Observer;
@@ -22,6 +25,9 @@ public class VacationListActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_vacation_list);
 
+        // ActionBar Title
+        getSupportActionBar().setTitle("Current Vacations List");
+
         RecyclerView recyclerView = findViewById(R.id.recycler_view);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         adapter = new VacationListAdapter();
@@ -32,6 +38,15 @@ public class VacationListActivity extends AppCompatActivity {
             @Override
             public void onChanged(List<Vacation> vacations) {
                 adapter.setVacations(vacations);
+            }
+        });
+
+        Button backButton = findViewById(R.id.back_to_main_button);
+        backButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(VacationListActivity.this, MainActivity.class);
+                startActivity(intent);
             }
         });
     }

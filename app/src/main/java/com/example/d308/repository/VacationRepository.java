@@ -41,6 +41,10 @@ public class VacationRepository {
         return allVacations;
     }
 
+    public LiveData<Vacation> getVacation(int id) {
+        return vacationDao.getById(id);
+    }
+
     private static class InsertVacationAsyncTask extends AsyncTask<Vacation, Void, Void> {
         private VacationDao vacationDao;
 

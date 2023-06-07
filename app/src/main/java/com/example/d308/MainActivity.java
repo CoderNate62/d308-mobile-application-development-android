@@ -11,11 +11,14 @@ import android.widget.Button;
 import android.widget.Toast;
 import android.app.DatePickerDialog;
 import android.widget.DatePicker;
+
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Locale;
+
 import android.widget.EditText;
 
 import com.example.d308.model.Vacation;
-import com.example.d308.viewmodel.VacationViewModel;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -30,6 +33,9 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        // ActionBar Title
+        getSupportActionBar().setTitle("Add New Vacation");
+
         editTextTitle = findViewById(R.id.edit_text_title);
         editTextHotel = findViewById(R.id.edit_text_hotel);
 
@@ -42,7 +48,6 @@ public class MainActivity extends AppCompatActivity {
         startDateButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Perform actions when start date button is clicked
                 Calendar calendar = Calendar.getInstance();
 
                 int year = calendar.get(Calendar.YEAR);
@@ -54,10 +59,14 @@ public class MainActivity extends AppCompatActivity {
                         new DatePickerDialog.OnDateSetListener() {
                             @Override
                             public void onDateSet(DatePicker datePicker, int year, int month, int day) {
-                                // Store the selected date
                                 selectedStartDate = Calendar.getInstance();
                                 selectedStartDate.set(year, month, day);
-                                Toast.makeText(MainActivity.this, "Selected start date: " + day + "/" + (month + 1) + "/" + year, Toast.LENGTH_SHORT).show();
+
+                                SimpleDateFormat dateFormat = new SimpleDateFormat("MMMM dd, yyyy", Locale.getDefault());
+                                String formattedDate = dateFormat.format(selectedStartDate.getTime());
+
+                                startDateButton.setText("Start Date: " + formattedDate);
+                                Toast.makeText(MainActivity.this, "Selected start date: " + formattedDate, Toast.LENGTH_SHORT).show();
                             }
                         },
                         year, month, day);
@@ -84,7 +93,13 @@ public class MainActivity extends AppCompatActivity {
                                 // Store the selected date
                                 selectedEndDate = Calendar.getInstance();
                                 selectedEndDate.set(year, month, day);
-                                Toast.makeText(MainActivity.this, "Selected end date: " + day + "/" + (month + 1) + "/" + year, Toast.LENGTH_SHORT).show();
+
+                                SimpleDateFormat dateFormat = new SimpleDateFormat("MMMM dd, yyyy", Locale.getDefault());
+                                String formattedDate = dateFormat.format(selectedEndDate.getTime());
+
+                                endDateButton.setText("End Date: " + formattedDate);
+
+                                Toast.makeText(MainActivity.this, "Selected end date: " + formattedDate, Toast.LENGTH_SHORT).show();
                             }
                         },
                         year, month, day);
@@ -98,12 +113,14 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View v) {
                 // Perform actions when save vacation button is clicked
                 if (selectedStartDate != null && selectedEndDate != null) {
-                    String startDateString = selectedStartDate.get(Calendar.DAY_OF_MONTH) + "/" +
-                            (selectedStartDate.get(Calendar.MONTH) + 1) + "/" +
-                            selectedStartDate.get(Calendar.YEAR);
-                    String endDateString = selectedEndDate.get(Calendar.DAY_OF_MONTH) + "/" +
-                            (selectedEndDate.get(Calendar.MONTH) + 1) + "/" +
-                            selectedEndDate.get(Calendar.YEAR);
+                    if (selectedEndDate.compareTo(selectedStartDate) <= 0) {
+                        Toast.makeText(MainActivity.this, "End date must be after start date", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    SimpleDateFormat dateFormat = new SimpleDateFormat("MMMM dd, yyyy", Locale.getDefault());
+                    String formattedStartDate = dateFormat.format(selectedStartDate.getTime());
+                    String formattedEndDate = dateFormat.format(selectedEndDate.getTime());
 
                     // Create a new Vacation
                     Vacation vacation = new Vacation();
@@ -129,13 +146,18 @@ public class MainActivity extends AppCompatActivity {
                     // Use the ViewModel to insert the vacation into the database
                     vacationViewModel.insert(vacation);
 
-                    Toast.makeText(MainActivity.this, "Saved vacation. Start: " + startDateString + " End: " + endDateString, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(MainActivity.this, "Saved vacation. Start: " + formattedStartDate + " End: " + formattedEndDate, Toast.LENGTH_SHORT).show();
+
+                    // Navigate to the VacationListActivity
+                    Intent intent = new Intent(MainActivity.this, VacationListActivity.class);
+                    startActivity(intent);
 
                 } else {
                     Toast.makeText(MainActivity.this, "Please select both start and end dates", Toast.LENGTH_SHORT).show();
                 }
             }
         });
+
 
         Button viewVacationsButton = findViewById(R.id.button_view_vacations);
         viewVacationsButton.setOnClickListener(new View.OnClickListener() {
@@ -147,4 +169,8 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 }
+
+
+
+
 

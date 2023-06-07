@@ -1,6 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -21,8 +22,11 @@
 
         <activity android:name=".VacationDetailActivity"></activity>
 
+        <activity android:name=".EditVacationActivity" />
+
         <activity android:name=".VacationListActivity"></activity>
 
     </application>
 
 </manifest>
+
