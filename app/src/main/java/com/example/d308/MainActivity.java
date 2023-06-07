@@ -8,13 +8,19 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.Toast;
 import android.app.DatePickerDialog;
 import android.widget.DatePicker;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.Locale;
+
+import android.app.AlarmManager;
+import android.app.PendingIntent;
+import android.content.Intent;
 
 import android.widget.EditText;
 
@@ -27,11 +33,39 @@ public class MainActivity extends AppCompatActivity {
     private VacationViewModel vacationViewModel;
     private EditText editTextTitle;
     private EditText editTextHotel;
+    private CheckBox alertCheckbox;
+
+    private void scheduleAlarm(Vacation vacation) {
+        // Prepare two Intents for the start date and end date
+        Intent intentStart = new Intent(this, AlertReceiver.class);
+        intentStart.putExtra("vacationTitle", vacation.getTitle());
+        intentStart.putExtra("isStarting", true);  // This extra is used to determine if the vacation is starting
+
+        Intent intentEnd = new Intent(this, AlertReceiver.class);
+        intentEnd.putExtra("vacationTitle", vacation.getTitle());
+        intentEnd.putExtra("isStarting", false);  // This extra is used to determine if the vacation is ending
+
+        // Prepare two PendingIntent that will perform a broadcast
+        PendingIntent pendingIntentStart = PendingIntent.getBroadcast(this, vacation.getId(), intentStart, PendingIntent.FLAG_UPDATE_CURRENT);
+        PendingIntent pendingIntentEnd = PendingIntent.getBroadcast(this, vacation.getId(), intentEnd, PendingIntent.FLAG_UPDATE_CURRENT);
+
+        // Setup AlarmManager to trigger the AlertReceiver at the start and end dates of the vacation
+        AlarmManager alarmManager = (AlarmManager) getSystemService(ALARM_SERVICE);
+
+        if (alarmManager != null) {
+            alarmManager.setExact(AlarmManager.RTC_WAKEUP, vacation.getStartDate().getTime(), pendingIntentStart);
+            alarmManager.setExact(AlarmManager.RTC_WAKEUP, vacation.getEndDate().getTime(), pendingIntentEnd);
+        }
+    }
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        //Initialize Checkbox
+        alertCheckbox = findViewById(R.id.alert_checkbox);
 
         // ActionBar Title
         getSupportActionBar().setTitle("Add New Vacation");
@@ -143,8 +177,18 @@ public class MainActivity extends AppCompatActivity {
                     vacation.setTitle(title);
                     vacation.setHotel(hotel);
 
+                    // Set alert status
+                    boolean alertStatus = alertCheckbox.isChecked();
+                    vacation.setAlert(alertStatus);
+
                     // Use the ViewModel to insert the vacation into the database
                     vacationViewModel.insert(vacation);
+
+                    // Schedule Alarm if checkbox is selected
+                    if(alertCheckbox.isChecked()) {
+                        scheduleAlarm(vacation);
+                        Toast.makeText(MainActivity.this, "Alert set for this vacation.", Toast.LENGTH_SHORT).show();
+                    }
 
                     Toast.makeText(MainActivity.this, "Saved vacation. Start: " + formattedStartDate + " End: " + formattedEndDate, Toast.LENGTH_SHORT).show();
 

@@ -14,6 +14,7 @@ public class Vacation {
     private int id;
     private String title;
     private String hotel;
+    private boolean alert;
 
     @TypeConverters(Converters.class)
     private Date startDate;
@@ -23,12 +24,13 @@ public class Vacation {
 
     // Room expects at least one constructor, and if more than one, then
     // one of them must be without parameters.
-    public Vacation(int id, String title, String hotel, Date startDate, Date endDate) {
+    public Vacation(int id, String title, String hotel, Date startDate, Date endDate, boolean alert) {
         this.id = id;
         this.title = title;
         this.hotel = hotel;
         this.startDate = startDate;
         this.endDate = endDate;
+        this.alert = alert;
     }
 
     // Empty constructor needed for Room
@@ -55,6 +57,10 @@ public class Vacation {
         return endDate;
     }
 
+    public boolean getAlert() {
+        return this.alert;
+    }
+
     // Setters
     public void setId(int id) {
         this.id = id;
@@ -75,4 +81,9 @@ public class Vacation {
     public void setEndDate(Date endDate) {
         this.endDate = endDate;
     }
+
+    public void setAlert(boolean alert) {
+        this.alert = alert;
+    }
 }
+

@@ -38,6 +38,13 @@
             android:layout_height="wrap_content"
             android:text="@string/end_date" />
 
+        <CheckBox
+            android:id="@+id/checkbox_alert"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Set Alert For Vacation Notification" />
+
+
         <Button
             android:id="@+id/button_update_vacation"
             android:layout_width="match_parent"

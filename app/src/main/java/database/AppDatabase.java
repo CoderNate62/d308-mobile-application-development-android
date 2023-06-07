@@ -9,7 +9,7 @@ import com.example.d308.dao.VacationDao;
 import com.example.d308.model.Vacation;
 import com.example.d308.util.Converters;
 
-@Database(entities = {Vacation.class}, version = 3)
+@Database(entities = {Vacation.class}, version = 4)
 @TypeConverters({Converters.class})
 public abstract class AppDatabase extends RoomDatabase {
     public abstract VacationDao vacationDao();
