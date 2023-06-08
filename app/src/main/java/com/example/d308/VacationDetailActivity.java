@@ -48,6 +48,16 @@ public class VacationDetailActivity extends AppCompatActivity {
                     startDateView.setText("Start Date: " + DateFormat.getDateInstance().format(vacation.getStartDate()));
                     endDateView.setText("End Date: " + DateFormat.getDateInstance().format(vacation.getEndDate()));
                     alertView.setText("Alert: " + (vacation.getAlert() ? "On" : "Off"));
+
+                    //Share Button
+                    Button shareButton = findViewById(R.id.button_share);
+                    shareButton.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            shareVacationDetails(vacation);
+                        }
+                    });
+
                 }
             });
         }
@@ -93,4 +103,20 @@ public class VacationDetailActivity extends AppCompatActivity {
 
         dialog.show();
     }
+    private void shareVacationDetails(Vacation vacation) {
+        String vacationDetails = "Vacation: " + vacation.getTitle() + "\n" +
+                "Hotel: " + vacation.getHotel() + "\n" +
+                "Start Date: " + DateFormat.getDateInstance().format(vacation.getStartDate()) + "\n" +
+                "End Date: " + DateFormat.getDateInstance().format(vacation.getEndDate()) + "\n" +
+                "Alert: " + (vacation.getAlert() ? "Set" : "Not Set");
+
+        Intent sendIntent = new Intent();
+        sendIntent.setAction(Intent.ACTION_SEND);
+        sendIntent.putExtra(Intent.EXTRA_TEXT, vacationDetails);
+        sendIntent.setType("text/plain");
+
+        Intent shareIntent = Intent.createChooser(sendIntent, null);
+        startActivity(shareIntent);
+    }
+
 }
