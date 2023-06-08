@@ -1,6 +1,7 @@
 package com.example.d308;
 
 import android.app.DatePickerDialog;
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -8,91 +9,88 @@ import android.widget.Button;
 import android.widget.DatePicker;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.Observer;
+import androidx.lifecycle.ViewModelProvider;
 import com.example.d308.model.Vacation;
+import java.text.DateFormat;
 import java.util.Calendar;
 
 public class VacationDetailActivity extends AppCompatActivity {
 
     public static final String EXTRA_VACATION_ID = "EXTRA_VACATION_ID";
-    private Vacation vacation; // The vacation object that will be displayed
+    private VacationViewModel vacationViewModel;
+    private int vacationId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_vacation_detail);
 
-        // TODO: Get vacation data from database or from Intent extras
-        // This is just an example, need to implement the correct way of getting the vacation
-        int vacationId = getIntent().getIntExtra(EXTRA_VACATION_ID, -1);
-        if (vacationId != -1) {
-            // Get the vacation data using the id
-            // This should be done in a background thread
-            // For the example, it's left as a TODO
-            // vacation = repository.getVacationById(vacationId);
-        }
+        // Set the title in the ActionBar
+        getSupportActionBar().setTitle("Individual Vacation Details");
+
+        vacationViewModel = new ViewModelProvider(this).get(VacationViewModel.class);
 
         TextView titleView = findViewById(R.id.text_view_title);
         TextView hotelView = findViewById(R.id.text_view_hotel);
         TextView startDateView = findViewById(R.id.text_view_start_date);
         TextView endDateView = findViewById(R.id.text_view_end_date);
+        TextView alertView = findViewById(R.id.text_view_alert);
 
-        Button startDateButton = findViewById(R.id.button_start_date);
-        Button endDateButton = findViewById(R.id.button_end_date);
+        vacationViewModel = new ViewModelProvider(this).get(VacationViewModel.class);
+        int vacationId = getIntent().getIntExtra("vacation_id", -1);
+        if (vacationId != -1) {
+            vacationViewModel.getVacation(vacationId).observe(this, new Observer<Vacation>() {
+                @Override
+                public void onChanged(Vacation vacation) {
+                    titleView.setText("Vacation: " + vacation.getTitle());
+                    hotelView.setText("Hotel: " + vacation.getHotel());
+                    startDateView.setText("Start Date: " + DateFormat.getDateInstance().format(vacation.getStartDate()));
+                    endDateView.setText("End Date: " + DateFormat.getDateInstance().format(vacation.getEndDate()));
+                    alertView.setText("Alert: " + (vacation.getAlert() ? "On" : "Off"));
+                }
+            });
+        }
 
-        // Set the text views to the details of the vacation
-        titleView.setText(vacation.getTitle());
-        hotelView.setText(vacation.getHotel());
+        Button editButton = findViewById(R.id.button_edit);
+        Button backButton = findViewById(R.id.button_back);
 
-        // TODO: Format the dates into a human-readable format
-        startDateView.setText(vacation.getStartDate().toString());
-        endDateView.setText(vacation.getEndDate().toString());
-
-        startDateButton.setOnClickListener(new View.OnClickListener() {
+        editButton.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View view) {
-                Log.d("VacationDetailActivity", "Start Date Button clicked");
-                Calendar calendar = Calendar.getInstance();
-
-                int year = calendar.get(Calendar.YEAR);
-                int month = calendar.get(Calendar.MONTH);
-                int day = calendar.get(Calendar.DAY_OF_MONTH);
-
-                DatePickerDialog dialog = new DatePickerDialog(
-                        VacationDetailActivity.this,
-                        new DatePickerDialog.OnDateSetListener() {
-                            @Override
-                            public void onDateSet(DatePicker datePicker, int year, int month, int day) {
-                                // You'll want to store this date somewhere and update the UI
-                            }
-                        },
-                        year, month, day);
-
-                dialog.show();
+            public void onClick(View v) {
+                Intent intent = new Intent(VacationDetailActivity.this, EditVacationActivity.class);
+                intent.putExtra(EditVacationActivity.EXTRA_VACATION_ID, vacationId);
+                startActivity(intent);
             }
         });
 
-        endDateButton.setOnClickListener(new View.OnClickListener() {
+        backButton.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View view) {
-                Log.d("VacationDetailActivity", "End Date Button clicked");
-                Calendar calendar = Calendar.getInstance();
-
-                int year = calendar.get(Calendar.YEAR);
-                int month = calendar.get(Calendar.MONTH);
-                int day = calendar.get(Calendar.DAY_OF_MONTH);
-
-                DatePickerDialog dialog = new DatePickerDialog(
-                        VacationDetailActivity.this,
-                        new DatePickerDialog.OnDateSetListener() {
-                            @Override
-                            public void onDateSet(DatePicker datePicker, int year, int month, int day) {
-                                // You'll want to store this date somewhere and update the UI
-                            }
-                        },
-                        year, month, day);
-
-                dialog.show();
+            public void onClick(View v) {
+                finish();
             }
         });
+    }
+
+    private void showDatePickerDialog(boolean isStartDate, int vacationId) {
+        Calendar calendar = Calendar.getInstance();
+
+        int year = calendar.get(Calendar.YEAR);
+        int month = calendar.get(Calendar.MONTH);
+        int day = calendar.get(Calendar.DAY_OF_MONTH);
+
+        DatePickerDialog dialog = new DatePickerDialog(
+                VacationDetailActivity.this,
+                new DatePickerDialog.OnDateSetListener() {
+                    @Override
+                    public void onDateSet(DatePicker datePicker, int year, int month, int day) {
+                        Calendar selectedDate = Calendar.getInstance();
+                        selectedDate.set(year, month, day);
+                        vacationViewModel.updateDate(vacationId, selectedDate.getTime(), isStartDate);
+                    }
+                },
+                year, month, day);
+
+        dialog.show();
     }
 }

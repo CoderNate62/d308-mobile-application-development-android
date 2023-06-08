@@ -27,6 +27,8 @@ import java.util.Locale;
 
 public class EditVacationActivity extends AppCompatActivity {
 
+    public static final String EXTRA_VACATION_ID = "EXTRA_VACATION_ID";
+
     private VacationViewModel vacationViewModel;
     private EditText editTextTitle;
     private EditText editTextHotel;
@@ -80,7 +82,7 @@ public class EditVacationActivity extends AppCompatActivity {
         dateFormat = new SimpleDateFormat("MMMM dd, yyyy", Locale.getDefault());
 
         vacationViewModel = new ViewModelProvider(this).get(VacationViewModel.class);
-        int vacationId = getIntent().getIntExtra("vacation_id", -1);
+        int vacationId = getIntent().getIntExtra(EXTRA_VACATION_ID, -1);
         if (vacationId != -1) {
             vacationViewModel.getVacation(vacationId).observe(this, new Observer<Vacation>() {
                 @Override

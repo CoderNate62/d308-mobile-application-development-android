@@ -9,6 +9,7 @@ import androidx.lifecycle.LiveData;
 import com.example.d308.model.Vacation;
 import com.example.d308.repository.VacationRepository;
 
+import java.util.Date;
 import java.util.List;
 
 public class VacationViewModel extends AndroidViewModel {
@@ -40,5 +41,9 @@ public class VacationViewModel extends AndroidViewModel {
 
     public void delete(Vacation vacation) {
         repository.delete(vacation);
+    }
+
+    public void updateDate(int vacationId, Date date, boolean isStartDate) {
+        repository.updateDate(vacationId, date, isStartDate);
     }
 }

@@ -9,11 +9,30 @@ import com.example.d308.dao.VacationDao;
 import com.example.d308.database.AppDatabase;
 import com.example.d308.model.Vacation;
 
+import java.util.Date;
 import java.util.List;
 
 public class VacationRepository {
     private VacationDao vacationDao;
     private LiveData<List<Vacation>> allVacations;
+
+    private static class DateUpdate {
+        private int vacationId;
+        private Date date;
+
+        private DateUpdate(int vacationId, Date date) {
+            this.vacationId = vacationId;
+            this.date = date;
+        }
+
+        public int getVacationId() {
+            return vacationId;
+        }
+
+        public Date getDate() {
+            return date;
+        }
+    }
 
     public VacationRepository(Application application) {
         AppDatabase database = AppDatabase.getInstance(application);
@@ -83,6 +102,30 @@ public class VacationRepository {
         @Override
         protected Void doInBackground(Vacation... vacations) {
             vacationDao.delete(vacations[0]);
+            return null;
+        }
+    }
+
+    public void updateDate(int vacationId, Date date, boolean isStartDate) {
+        new UpdateDateAsyncTask(vacationDao, isStartDate).execute(new DateUpdate(vacationId, date));
+    }
+
+    private static class UpdateDateAsyncTask extends AsyncTask<DateUpdate, Void, Void> {
+        private VacationDao vacationDao;
+        private boolean isStartDate;
+
+        private UpdateDateAsyncTask(VacationDao vacationDao, boolean isStartDate) {
+            this.vacationDao = vacationDao;
+            this.isStartDate = isStartDate;
+        }
+
+        @Override
+        protected Void doInBackground(DateUpdate... dateUpdates) {
+            if (isStartDate) {
+                vacationDao.updateStartDate(dateUpdates[0].getVacationId(), dateUpdates[0].getDate());
+            } else {
+                vacationDao.updateEndDate(dateUpdates[0].getVacationId(), dateUpdates[0].getDate());
+            }
             return null;
         }
     }

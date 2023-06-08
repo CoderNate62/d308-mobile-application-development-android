@@ -52,7 +52,7 @@ public class VacationListAdapter extends RecyclerView.Adapter<VacationListAdapte
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(v.getContext(), EditVacationActivity.class);
+                Intent intent = new Intent(v.getContext(), VacationDetailActivity.class);
                 intent.putExtra("vacation_id", vacation.getId());
                 v.getContext().startActivity(intent);
             }
