@@ -47,17 +47,37 @@
             android:text="Alert"
             android:textSize="18sp" />
 
-        <Button
-            android:id="@+id/button_share"
+        <TextView
+            android:id="@+id/excursionTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Share This Vacation"/>
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:text="Excursions for this vacation: "
+            android:textSize="18sp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <Button
+            android:id="@+id/button_add_excursion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Add Excursion To Vacation" />
 
         <Button
             android:id="@+id/button_edit"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Edit This Vacation" />
+            android:text="Edit Vacation Details" />
+
+        <Button
+            android:id="@+id/button_share"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Share This Vacation"/>
 
         <Button
             android:id="@+id/button_back"

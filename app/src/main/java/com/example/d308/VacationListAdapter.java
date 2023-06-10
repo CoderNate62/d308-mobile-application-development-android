@@ -1,6 +1,7 @@
 package com.example.d308;
 
 import android.content.Intent;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -66,6 +67,7 @@ public class VacationListAdapter extends RecyclerView.Adapter<VacationListAdapte
 
     public void setVacations(List<Vacation> vacations) {
         this.vacations = vacations;
+        Log.d("VacationListAdapter", "Size of vacations: " + vacations.size());
         notifyDataSetChanged();
     }
 }

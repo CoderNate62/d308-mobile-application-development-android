@@ -22,11 +22,15 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".ExcursionListActivity" />
+        <activity android:name=".EditExcursionActivity" />
+        <activity android:name=".ExcursionDetailActivity"></activity>
         <activity android:name=".VacationDetailActivity"></activity>
 
         <activity android:name=".EditVacationActivity" />
 
         <activity android:name=".VacationListActivity"></activity>
+        <activity android:name=".CreateExcursionActivity" />
 
     </application>
 

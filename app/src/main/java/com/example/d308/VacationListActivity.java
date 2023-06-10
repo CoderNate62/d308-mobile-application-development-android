@@ -2,6 +2,7 @@ package com.example.d308;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 
@@ -37,7 +38,9 @@ public class VacationListActivity extends AppCompatActivity {
         vacationViewModel.getAllVacations().observe(this, new Observer<List<Vacation>>() {
             @Override
             public void onChanged(List<Vacation> vacations) {
+                Log.d("VacationListActivity", "Before setting data to adapter");
                 adapter.setVacations(vacations);
+                Log.d("VacationListActivity", "After setting data to adapter");
             }
         });
 

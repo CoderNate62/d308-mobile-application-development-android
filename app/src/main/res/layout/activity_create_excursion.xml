@@ -1,0 +1,66 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".CreateExcursionActivity"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Non-editable fields for Vacation -->
+        <TextView
+            android:id="@+id/vacationNameTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Vacation Name"/>
+
+        <TextView
+            android:id="@+id/vacationStartDateTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Vacation Start Date"/>
+
+        <TextView
+            android:id="@+id/vacationEndDateTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Vacation End Date"/>
+
+        <!-- Editable fields for Excursion -->
+        <EditText
+            android:id="@+id/create_excursion_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Excursion name"/>
+
+        <EditText
+            android:id="@+id/create_excursion_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Excursion description"/>
+
+        <Button
+            android:id="@+id/create_excursion_date"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Select Excursion Date" />
+
+        <Button
+            android:id="@+id/create_excursion_time"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Select Excursion time"/>
+
+        <Button
+            android:id="@+id/save_excursion_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Save Excursion"
+            android:onClick="saveExcursion" />
+    </LinearLayout>
+</ScrollView>

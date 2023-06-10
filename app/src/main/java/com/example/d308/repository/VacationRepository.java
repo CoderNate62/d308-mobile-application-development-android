@@ -5,8 +5,10 @@ import android.os.AsyncTask;
 
 import androidx.lifecycle.LiveData;
 
+import com.example.d308.dao.ExcursionDao;
 import com.example.d308.dao.VacationDao;
 import com.example.d308.database.AppDatabase;
+import com.example.d308.model.Excursion;
 import com.example.d308.model.Vacation;
 
 import java.util.Date;
@@ -14,7 +16,9 @@ import java.util.List;
 
 public class VacationRepository {
     private VacationDao vacationDao;
+    private ExcursionDao excursionDao;
     private LiveData<List<Vacation>> allVacations;
+    private LiveData<List<Excursion>> allExcursions;
 
     private static class DateUpdate {
         private int vacationId;
@@ -37,7 +41,9 @@ public class VacationRepository {
     public VacationRepository(Application application) {
         AppDatabase database = AppDatabase.getInstance(application);
         vacationDao = database.vacationDao();
+        excursionDao = database.excursionDao();
         allVacations = vacationDao.getAll();
+        allExcursions = excursionDao.getAll();
     }
 
     public LiveData<Vacation> getVacationById(int id) {
@@ -129,4 +135,66 @@ public class VacationRepository {
             return null;
         }
     }
+    public LiveData<List<Excursion>> getAllExcursions() {
+        return allExcursions;
+    }
+
+    public LiveData<List<Excursion>> getExcursionsForVacation(int vacationId) {
+        return excursionDao.getExcursionsForVacation(vacationId);
+    }
+
+    public void insert(Excursion excursion) {
+        new InsertExcursionAsyncTask(excursionDao).execute(excursion);
+    }
+
+    public void update(Excursion excursion) {
+        new UpdateExcursionAsyncTask(excursionDao).execute(excursion);
+    }
+
+    public void delete(Excursion excursion) {
+        new DeleteExcursionAsyncTask(excursionDao).execute(excursion);
+    }
+
+    private static class InsertExcursionAsyncTask extends AsyncTask<Excursion, Void, Void> {
+        private ExcursionDao excursionDao;
+
+        private InsertExcursionAsyncTask(ExcursionDao excursionDao) {
+            this.excursionDao = excursionDao;
+        }
+
+        @Override
+        protected Void doInBackground(Excursion... excursions) {
+            excursionDao.insert(excursions[0]);
+            return null;
+        }
+    }
+
+    private static class UpdateExcursionAsyncTask extends AsyncTask<Excursion, Void, Void> {
+        private ExcursionDao excursionDao;
+
+        private UpdateExcursionAsyncTask(ExcursionDao excursionDao) {
+            this.excursionDao = excursionDao;
+        }
+
+        @Override
+        protected Void doInBackground(Excursion... excursions) {
+            excursionDao.update(excursions[0]);
+            return null;
+        }
+    }
+
+    private static class DeleteExcursionAsyncTask extends AsyncTask<Excursion, Void, Void> {
+        private ExcursionDao excursionDao;
+
+        private DeleteExcursionAsyncTask(ExcursionDao excursionDao) {
+            this.excursionDao = excursionDao;
+        }
+
+        @Override
+        protected Void doInBackground(Excursion... excursions) {
+            excursionDao.delete(excursions[0]);
+            return null;
+        }
+    }
+
 }

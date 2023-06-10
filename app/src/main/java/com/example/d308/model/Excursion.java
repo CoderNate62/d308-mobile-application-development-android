@@ -3,7 +3,8 @@ package com.example.d308.model;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 import androidx.room.ForeignKey;
-
+import java.time.LocalTime;
+import java.text.SimpleDateFormat;
 import java.util.Date;
 
 import static androidx.room.ForeignKey.CASCADE;
@@ -12,15 +13,20 @@ import static androidx.room.ForeignKey.CASCADE;
         parentColumns = "id",
         childColumns = "vacationId",
         onDelete = CASCADE))
+
 public class Excursion {
     @PrimaryKey(autoGenerate = true)
     private int id;
 
     private String name;
 
+    private String description;
+
     private Date date;
 
     private int vacationId;
+
+    private LocalTime time;
 
     // Getters and setters
     public int getId() {
@@ -53,5 +59,34 @@ public class Excursion {
 
     public void setVacationId(int vacationId) {
         this.vacationId = vacationId;
+    }
+
+    public LocalTime getTime() {
+        return time;
+    }
+
+    public void setTime(LocalTime time) {
+        this.time = time;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    @Override
+    public String toString() {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        return "Excursion{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", description='" + description + '\'' +
+                ", date=" + (date != null ? sdf.format(date) : null) +
+                ", vacationId=" + vacationId +
+                ", time=" + time +
+                '}';
     }
 }
