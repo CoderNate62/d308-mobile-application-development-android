@@ -36,7 +36,7 @@
             android:id="@+id/create_excursion_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Excursion name"/>
+            android:hint="Excursion title"/>
 
         <EditText
             android:id="@+id/create_excursion_description"

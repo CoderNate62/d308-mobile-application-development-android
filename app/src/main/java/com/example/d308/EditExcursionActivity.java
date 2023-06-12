@@ -85,7 +85,7 @@ public class EditExcursionActivity extends AppCompatActivity {
                 @Override
                 public void onChanged(Vacation fetchedVacation) {
                     // Format the vacation dates
-                    SimpleDateFormat dateFormat = new SimpleDateFormat("MMM dd, yyyy", Locale.getDefault());
+                    SimpleDateFormat dateFormat = new SimpleDateFormat("MMMM dd, yyyy", Locale.getDefault());
                     String startDate = dateFormat.format(fetchedVacation.getStartDate());
                     String endDate = dateFormat.format(fetchedVacation.getEndDate());
 
@@ -115,7 +115,7 @@ public class EditExcursionActivity extends AppCompatActivity {
                     alertCheckBox.setChecked(excursion.getAlert()); // Set the checkbox value based on stored value
 
                     if (selectedDate != null) {
-                        dateButton.setText(new SimpleDateFormat("yyyy-MM-dd").format(selectedDate));
+                        dateButton.setText(new SimpleDateFormat("MMMM dd, yyyy").format(selectedDate));
                     }
 
                     if (selectedTime != null) {
