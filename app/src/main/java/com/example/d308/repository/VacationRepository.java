@@ -155,6 +155,10 @@ public class VacationRepository {
         new DeleteExcursionAsyncTask(excursionDao).execute(excursion);
     }
 
+    public LiveData<Vacation> getNextVacation(Date currentDate) {
+        return vacationDao.getNextVacation(currentDate);
+    }
+
     private static class InsertExcursionAsyncTask extends AsyncTask<Excursion, Void, Void> {
         private ExcursionDao excursionDao;
 

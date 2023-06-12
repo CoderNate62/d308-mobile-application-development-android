@@ -6,6 +6,7 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.Observer;
 
 import com.example.d308.model.Excursion;
@@ -21,11 +22,14 @@ public class VacationViewModel extends AndroidViewModel {
     private LiveData<List<Vacation>> allVacations;
     private LiveData<List<Excursion>> allExcursions;
 
+    private MutableLiveData<Vacation> nextVacation = new MutableLiveData<>();  // Declare nextVacation as MutableLiveData
+
     public VacationViewModel(Application application) {
         super(application);
         repository = new VacationRepository(application);
         allVacations = repository.getAllVacations();
         allExcursions = repository.getAllExcursions();
+        fetchNextVacation();
     }
 
     public LiveData<List<Vacation>> getAllVacations() {
@@ -84,4 +88,31 @@ public class VacationViewModel extends AndroidViewModel {
             }
         });
     }
+
+    LiveData<Vacation> getNextVacation() {
+        return nextVacation;
+    }
+
+
+    // This method fetches the next upcoming vacation by iterating through the list of all vacations
+    void fetchNextVacation() {
+        allVacations.observeForever(new Observer<List<Vacation>>() {
+            @Override
+            public void onChanged(List<Vacation> vacations) {
+                Vacation next = null;
+                Date currentDate = new Date();
+                for (Vacation vacation : vacations) {
+                    if (vacation.getStartDate().after(currentDate)) {
+                        if (next == null || vacation.getStartDate().before(next.getStartDate())) {
+                            next = vacation;
+                        }
+                    }
+                }
+                nextVacation.setValue(next); // Update nextVacation
+                allVacations.removeObserver(this); // Remember to remove this observer to prevent memory leak
+            }
+        });
+    }
+
+
 }

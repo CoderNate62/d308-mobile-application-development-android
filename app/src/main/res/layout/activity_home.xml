@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/home_description"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Welcome to the Vacation Scheduler App!"
+        android:textSize="18sp" />
+
+    <TextView
+        android:id="@+id/upcoming_vacation"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/home_description"
+        android:layout_marginTop="16dp"
+        android:text="Next Upcoming Vacation: "
+        android:textSize="16sp" />
+
+    <Button
+        android:id="@+id/button_view_vacations"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/upcoming_vacation"
+        android:layout_marginTop="16dp"
+        android:text="View Full Vacations List" />
+
+    <Button
+        android:id="@+id/button_create_vacation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/button_view_vacations"
+        android:layout_marginTop="16dp"
+        android:text="Create New Vacation" />
+
+</RelativeLayout>

@@ -21,6 +21,9 @@ public interface VacationDao {
     @Query("SELECT * FROM vacation_table WHERE id = :id")
     LiveData<Vacation> getById(int id);
 
+    @Query("SELECT * FROM vacation_table WHERE startDate >= :date ORDER BY startDate LIMIT 1")
+    LiveData<Vacation> getNextVacation(Date date);
+
     @Query("UPDATE vacation_table SET startDate = :date WHERE id = :vacationId")
     void updateStartDate(int vacationId, Date date);
 
