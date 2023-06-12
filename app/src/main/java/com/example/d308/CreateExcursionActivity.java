@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -46,6 +47,8 @@ public class CreateExcursionActivity extends AppCompatActivity {
     private Date vacationStartDate;
     private Date vacationEndDate;
 
+    private CheckBox alertCheckBox;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -63,6 +66,7 @@ public class CreateExcursionActivity extends AppCompatActivity {
         editTextDescription = findViewById(R.id.create_excursion_description);
         dateButton = findViewById(R.id.create_excursion_date);
         timeButton = findViewById(R.id.create_excursion_time);
+        alertCheckBox = findViewById(R.id.create_excursion_alert);
 
         TextView vacationNameTextView = findViewById(R.id.vacationNameTextView);
         TextView vacationStartDateTextView = findViewById(R.id.vacationStartDateTextView);
@@ -101,7 +105,7 @@ public class CreateExcursionActivity extends AppCompatActivity {
 
                                 if (calendar.getTime().after(vacationStartDate) && calendar.getTime().before(endCalendar.getTime())) {
                                     selectedDate = calendar.getTime();
-                                    dateButton.setText(new SimpleDateFormat("yyyy-MM-dd").format(selectedDate));
+                                    dateButton.setText(new SimpleDateFormat("MMMM dd, yyyy").format(selectedDate));
                                 } else {
                                     Toast.makeText(CreateExcursionActivity.this, "Excursion date must be between vacation start and end dates.", Toast.LENGTH_SHORT).show();
                                 }
@@ -153,6 +157,7 @@ public class CreateExcursionActivity extends AppCompatActivity {
         newExcursion.setDescription(description);
         newExcursion.setDate(selectedDate);
         newExcursion.setTime(selectedTime);
+        newExcursion.setAlert(alertCheckBox.isChecked()); // Store the state of the CheckBox
         newExcursion.setVacationId(vacationId);
 
         // Log after setting vacationId
@@ -161,8 +166,15 @@ public class CreateExcursionActivity extends AppCompatActivity {
         // Log before inserting
         Log.d("CreateExcursionActivity", "Excursion before insertion: " + newExcursion.toString());
 
+        if (alertCheckBox.isChecked()) {
+            Toast.makeText(CreateExcursionActivity.this, "Alert is set", Toast.LENGTH_SHORT).show();
+        } else {
+            Toast.makeText(CreateExcursionActivity.this, "Alert is turned off", Toast.LENGTH_SHORT).show();
+        }
+
         excursionViewModel.insert(newExcursion);
 
         finish();
     }
+
 }

@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModelProvider;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -25,6 +26,7 @@ import android.content.Intent;
 import android.widget.EditText;
 
 import com.example.d308.model.Vacation;
+import com.google.android.material.snackbar.Snackbar;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -184,10 +186,15 @@ public class MainActivity extends AppCompatActivity {
                     // Use the ViewModel to insert the vacation into the database
                     vacationViewModel.insert(vacation);
 
+                    // Log a message
+                    Log.d("MainActivity", "Vacation saved!");
+
                     // Schedule Alarm if checkbox is selected
                     if(alertCheckbox.isChecked()) {
                         scheduleAlarm(vacation);
-                        Toast.makeText(MainActivity.this, "Alert set for this vacation.", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getApplicationContext(), "New vacation added with alert set!", Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(MainActivity.this, "New vacation added!", Toast.LENGTH_SHORT).show();
                     }
 
                     Toast.makeText(MainActivity.this, "Saved vacation. Start: " + formattedStartDate + " End: " + formattedEndDate, Toast.LENGTH_SHORT).show();
@@ -197,7 +204,7 @@ public class MainActivity extends AppCompatActivity {
                     startActivity(intent);
 
                 } else {
-                    Toast.makeText(MainActivity.this, "Please select both start and end dates", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(MainActivity.this, "Please select both start and end dates", Toast.LENGTH_LONG).show();
                 }
             }
         });

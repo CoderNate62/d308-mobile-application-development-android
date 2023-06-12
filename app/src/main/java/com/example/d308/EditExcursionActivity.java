@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -46,6 +47,7 @@ public class EditExcursionActivity extends AppCompatActivity {
 
     private Date vacationStartDate;
     private Date vacationEndDate;
+    private CheckBox alertCheckBox;
 
 
     @Override
@@ -75,6 +77,7 @@ public class EditExcursionActivity extends AppCompatActivity {
         editTextDescription = findViewById(R.id.edit_excursion_description);
         dateButton = findViewById(R.id.edit_excursion_date);
         timeButton = findViewById(R.id.edit_excursion_time);
+        alertCheckBox = findViewById(R.id.checkbox_excursion_alert);
 
         vacationId = getIntent().getIntExtra(EXTRA_VACATION_ID, -1);
         if (vacationId != -1) {
@@ -101,13 +104,15 @@ public class EditExcursionActivity extends AppCompatActivity {
         excursionId = getIntent().getIntExtra(EXTRA_EXCURSION_ID, -1);
         excursionViewModel.getExcursion(excursionId).observe(this, new Observer<Excursion>() {
             @Override
-            public void onChanged(Excursion excursion) {
+            public void onChanged(Excursion fetchedExcursion) {
+                excursion = fetchedExcursion;
                 if (excursion != null) {
                     editTextName.setText(excursion.getName());
                     editTextDescription.setText(excursion.getDescription());
 
                     selectedDate = excursion.getDate();
                     selectedTime = excursion.getTime();
+                    alertCheckBox.setChecked(excursion.getAlert()); // Set the checkbox value based on stored value
 
                     if (selectedDate != null) {
                         dateButton.setText(new SimpleDateFormat("yyyy-MM-dd").format(selectedDate));
@@ -143,7 +148,7 @@ public class EditExcursionActivity extends AppCompatActivity {
 
                                 if (calendar.getTime().after(vacationStartDate) && calendar.getTime().before(endCalendar.getTime())) {
                                     selectedDate = calendar.getTime();
-                                    dateButton.setText(new SimpleDateFormat("yyyy-MM-dd").format(selectedDate));
+                                    dateButton.setText(new SimpleDateFormat("MMMM dd, yyyy").format(selectedDate));
                                 } else {
                                     Toast.makeText(EditExcursionActivity.this, "Excursion date must be between vacation start and end dates.", Toast.LENGTH_SHORT).show();
                                 }
@@ -192,6 +197,7 @@ public class EditExcursionActivity extends AppCompatActivity {
         updatedExcursion.setDescription(description);
         updatedExcursion.setDate(selectedDate);
         updatedExcursion.setTime(selectedTime);
+        updatedExcursion.setAlert(alertCheckBox.isChecked()); // Store the checkbox state
         updatedExcursion.setId(excursionId);
         updatedExcursion.setVacationId(vacationId);
 
@@ -200,6 +206,13 @@ public class EditExcursionActivity extends AppCompatActivity {
 
         excursionViewModel.update(updatedExcursion);
 
+        if (alertCheckBox.isChecked()) {
+            Toast.makeText(EditExcursionActivity.this, "Alert is set", Toast.LENGTH_SHORT).show();
+        } else {
+            Toast.makeText(EditExcursionActivity.this, "Alert is turned off", Toast.LENGTH_SHORT).show();
+        }
+
         finish();
     }
+
 }

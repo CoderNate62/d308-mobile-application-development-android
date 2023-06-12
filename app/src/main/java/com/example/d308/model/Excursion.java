@@ -28,6 +28,8 @@ public class Excursion {
 
     private LocalTime time;
 
+    private boolean alert;
+
     // Getters and setters
     public int getId() {
         return id;
@@ -47,6 +49,10 @@ public class Excursion {
 
     public Date getDate() {
         return date;
+    }
+
+    public boolean getAlert() {
+        return this.alert;
     }
 
     public void setDate(Date date) {
@@ -77,6 +83,10 @@ public class Excursion {
         this.description = description;
     }
 
+    public void setAlert(boolean alert) {
+        this.alert = alert;
+    }
+
     @Override
     public String toString() {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
@@ -87,6 +97,7 @@ public class Excursion {
                 ", date=" + (date != null ? sdf.format(date) : null) +
                 ", vacationId=" + vacationId +
                 ", time=" + time +
+                ", alert=" + alert +
                 '}';
     }
 }

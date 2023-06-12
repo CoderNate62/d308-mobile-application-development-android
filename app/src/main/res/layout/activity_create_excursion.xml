@@ -56,6 +56,12 @@
             android:layout_height="wrap_content"
             android:text="Select Excursion time"/>
 
+        <CheckBox
+            android:id="@+id/create_excursion_alert"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Set Alert For Excursion Notification" />
+
         <Button
             android:id="@+id/save_excursion_button"
             android:layout_width="match_parent"

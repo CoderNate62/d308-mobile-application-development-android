@@ -40,37 +40,46 @@ public class ExcursionDetailActivity extends AppCompatActivity {
         TextView excursionDateView = findViewById(R.id.text_view_excursion_date);
         TextView excursionTimeView = findViewById(R.id.text_view_excursion_time);
 
+
+
         int excursionId = getIntent().getIntExtra(EXTRA_EXCURSION_ID, -1);
         if (excursionId != -1) {
             excursionViewModel.getExcursion(excursionId).observe(this, new Observer<Excursion>() {
                 @Override
                 public void onChanged(Excursion fetchedExcursion) {
                     if (fetchedExcursion != null) {
+                        // assign fetchedExcursion to your field excursion
+                        excursion = fetchedExcursion;
+                        excursionNameView.setText("Excursion: " + excursion.getName());
+                        excursionDescriptionView.setText("Description: " + excursion.getDescription());
 
-                    // assign fetchedExcursion to your field excursion
-                    excursion = fetchedExcursion;
-                    excursionNameView.setText("Excursion: " + excursion.getName());
-                    excursionDescriptionView.setText("Description: " + excursion.getDescription());
+                        // Format the date
+                        SimpleDateFormat dateFormat = new SimpleDateFormat("MMM dd, yyyy", Locale.getDefault());
+                        String formattedDate = "Date: " + dateFormat.format(excursion.getDate());
 
-                    // Format the date
-                    SimpleDateFormat dateFormat = new SimpleDateFormat("MMM dd, yyyy", Locale.getDefault());
-                    String formattedDate = "Date: " + dateFormat.format(excursion.getDate());
+                        // Get the time
+                        String time = "Time: " + excursion.getTime().toString();
 
-                    // Get the time
-                    String time = "Time: " + excursion.getTime().toString();
+                        // Set the formatted date and time values
+                        excursionDateView.setText(formattedDate);
+                        excursionTimeView.setText(time);
 
-                    // Set the formatted date and time values
-                    excursionDateView.setText(formattedDate);
-                    excursionTimeView.setText(time);
+                        // Handle alert status
+                        TextView alertStatusTextView = findViewById(R.id.text_view_excursion_alert);
+                        if (excursion.getAlert()) {
+                            alertStatusTextView.setText("Alert set for this excursion");
+                        } else {
+                            alertStatusTextView.setText("No alert set for this excursion");
+                        }
 
                     } else {
                         Toast.makeText(ExcursionDetailActivity.this, "Excursion has been deleted", Toast.LENGTH_SHORT).show();
                         finish();
-
                     }
                 }
             });
         }
+
 
         //Buttons and listeners
 

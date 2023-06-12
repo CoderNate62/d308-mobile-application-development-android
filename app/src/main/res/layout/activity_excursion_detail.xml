@@ -39,6 +39,13 @@
             android:text="Time"
             android:textSize="18sp" />
 
+        <TextView
+            android:id="@+id/text_view_excursion_alert"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Alert"
+            android:textSize="18sp" />
+
         <Button
             android:id="@+id/button_edit"
             android:layout_width="match_parent"

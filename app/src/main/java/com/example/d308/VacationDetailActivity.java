@@ -76,55 +76,57 @@ public class VacationDetailActivity extends AppCompatActivity implements Excursi
 
                 @Override
                 public void onChanged(Vacation vacation) {
+                    if (vacation != null) {
+                        Log.d("Vacation ID", "ID: " + vacation.getId());
 
-                    Log.d("Vacation ID", "ID: " + vacation.getId());
+                        titleView.setText("Vacation: " + vacation.getTitle());
+                        hotelView.setText("Hotel: " + vacation.getHotel());
+                        startDateView.setText("Start Date: " + DateFormat.getDateInstance().format(vacation.getStartDate()));
+                        endDateView.setText("End Date: " + DateFormat.getDateInstance().format(vacation.getEndDate()));
+                        alertView.setText("Alert: " + (vacation.getAlert() ? "On" : "Off"));
 
-                    titleView.setText("Vacation: " + vacation.getTitle());
-                    hotelView.setText("Hotel: " + vacation.getHotel());
-                    startDateView.setText("Start Date: " + DateFormat.getDateInstance().format(vacation.getStartDate()));
-                    endDateView.setText("End Date: " + DateFormat.getDateInstance().format(vacation.getEndDate()));
-                    alertView.setText("Alert: " + (vacation.getAlert() ? "On" : "Off"));
+                        // Update your class-level variables
+                        vacationName = vacation.getTitle();
+                        vacationStartDate = vacation.getStartDate();
+                        vacationEndDate = vacation.getEndDate();
 
-                    // Update your class-level variables
-                    vacationName = vacation.getTitle();
-                    vacationStartDate = vacation.getStartDate();
-                    vacationEndDate = vacation.getEndDate();
-
-
-                    //Share Button
-                    Button shareButton = findViewById(R.id.button_share);
-                    shareButton.setOnClickListener(new View.OnClickListener() {
-                        @Override
-                        public void onClick(View v) {
-                            shareVacationDetails(vacation);
-                        }
-                    });
-
-                    // Fetch the excursions for the vacation
-                    Log.d("VacationDetailActivity", "Fetching excursions for VacationId: " + vacationId);
-                    excursionViewModel.getExcursionsForVacation(vacationId).observe(VacationDetailActivity.this, new Observer<List<Excursion>>() {
-                        @Override
-                        public void onChanged(List<Excursion> excursions) {
-                            Log.d("VacationDetailActivity", "Fetched excursions: " + excursions.toString());
-                            for (Excursion excursion : excursions) {
-                                Log.d("Excursion Vacation ID", "ID: " + excursion.getVacationId());
+                        //Share Button
+                        Button shareButton = findViewById(R.id.button_share);
+                        shareButton.setOnClickListener(new View.OnClickListener() {
+                            @Override
+                            public void onClick(View v) {
+                                shareVacationDetails(vacation);
                             }
-                            adapter.setExcursions(excursions);
+                        });
 
-                            // Check if there are excursions
-                            if (excursions.size() > 0) {
-                                // make the TextView visible
-                                excursionTitle.setVisibility(View.VISIBLE);
-                                excursionTitle.setText("Excursions for this vacation: ");
-                            } else {
-                                // make the TextView visible
-                                excursionTitle.setVisibility(View.VISIBLE);
-                                excursionTitle.setText("No excursions added yet.");
+                        // Fetch the excursions for the vacation
+                        Log.d("VacationDetailActivity", "Fetching excursions for VacationId: " + vacationId);
+                        excursionViewModel.getExcursionsForVacation(vacationId).observe(VacationDetailActivity.this, new Observer<List<Excursion>>() {
+                            @Override
+                            public void onChanged(List<Excursion> excursions) {
+                                Log.d("VacationDetailActivity", "Fetched excursions: " + excursions.toString());
+                                for (Excursion excursion : excursions) {
+                                    Log.d("Excursion Vacation ID", "ID: " + excursion.getVacationId());
+                                }
+                                adapter.setExcursions(excursions);
+
+                                // Check if there are excursions
+                                if (excursions.size() > 0) {
+                                    // make the TextView visible
+                                    excursionTitle.setVisibility(View.VISIBLE);
+                                    excursionTitle.setText("Excursions for this vacation: ");
+                                } else {
+                                    // make the TextView visible
+                                    excursionTitle.setVisibility(View.VISIBLE);
+                                    excursionTitle.setText("No excursions added yet.");
+                                }
                             }
-                        }
-                    });
-
-
+                        });
+                    } else {
+                        // Handle the case when vacation is null. Possibly close this activity and go back to the list
+                        Log.d("VacationDetailActivity", "Vacation is null. Finishing the activity.");
+                        finish();
+                    }
                 }
             });
         }

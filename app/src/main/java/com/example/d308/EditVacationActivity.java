@@ -87,11 +87,14 @@ public class EditVacationActivity extends AppCompatActivity {
             vacationViewModel.getVacation(vacationId).observe(this, new Observer<Vacation>() {
                 @Override
                 public void onChanged(Vacation vacation) {
-                    editTextTitle.setText(vacation.getTitle());
-                    editTextHotel.setText(vacation.getHotel());
-                    startDateButton.setText("Start Date: " + dateFormat.format(vacation.getStartDate()));
-                    endDateButton.setText("End Date: " + dateFormat.format(vacation.getEndDate()));
-                    checkboxAlert.setChecked(vacation.getAlert());
+
+                    if (vacation != null) { // check if vacation is not null
+                        editTextTitle.setText(vacation.getTitle());
+                        editTextHotel.setText(vacation.getHotel());
+                        startDateButton.setText("Start Date: " + dateFormat.format(vacation.getStartDate()));
+                        endDateButton.setText("End Date: " + dateFormat.format(vacation.getEndDate()));
+                        checkboxAlert.setChecked(vacation.getAlert());
+                    }
                 }
             });
         }

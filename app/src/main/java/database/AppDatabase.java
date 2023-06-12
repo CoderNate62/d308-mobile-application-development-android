@@ -13,7 +13,7 @@ import com.example.d308.model.Excursion;
 import com.example.d308.model.Vacation;
 import com.example.d308.util.Converters;
 
-@Database(entities = {Vacation.class, Excursion.class}, version = 5)
+@Database(entities = {Vacation.class, Excursion.class}, version = 6)
 @TypeConverters({Converters.class})
 public abstract class AppDatabase extends RoomDatabase {
 
