@@ -72,11 +72,11 @@ public class CreateExcursionActivity extends AppCompatActivity {
         TextView vacationStartDateTextView = findViewById(R.id.vacationStartDateTextView);
         TextView vacationEndDateTextView = findViewById(R.id.vacationEndDateTextView);
 
-        vacationNameTextView.setText("Vacation: " + vacationName);
+        vacationNameTextView.setText("Vacation Name: " + vacationName);
 
         SimpleDateFormat format = new SimpleDateFormat("MMM dd, yyyy", Locale.US);
 
-        vacationStartDateTextView.setText("Start Date: " + format.format(vacationStartDate));
+        vacationStartDateTextView.setText("Vacation Start Date: " + format.format(vacationStartDate));
         vacationEndDateTextView.setText("End Date: " + format.format(vacationEndDate));
 
 

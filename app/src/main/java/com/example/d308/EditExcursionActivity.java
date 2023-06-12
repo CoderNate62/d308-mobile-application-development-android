@@ -60,7 +60,7 @@ public class EditExcursionActivity extends AppCompatActivity {
 
 
         //Set the title in the ActionBar
-        getSupportActionBar().setTitle("Edit Excursion");
+        getSupportActionBar().setTitle("Edit/Update Excursion Information");
 
         // Get Excursion ViewModel
         excursionViewModel = new ViewModelProvider(this).get(ExcursionViewModel.class);
