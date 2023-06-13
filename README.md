@@ -26,8 +26,6 @@ https://gitlab.com/wgu-gitlab-environment/student-repos/nall171/d308-mobile-appl
 Git branch history (from GitLab Repository graph):
 
 
-
-
 Section B:
 Section B, Part 1
 An example Android mobile application was created with Android Studio that would be compatible with Android 8.0 and higher.
@@ -220,8 +218,7 @@ Add/commit/push changes to working_branch via git.
 Section D:
 A storyboard was created to demonstrate the application flow.
 
-
-
+Section D, Storyboards:
 
 
 Section F:
@@ -240,7 +237,7 @@ A pop up message gives the relevant information for the APK creation.
 
 As a test, a new phone emulation was created, and the newly created .apk file (“app-release.apk”) was installed on the new phone emulation. (Pixel 4, API 30) The Vacation Scheduler was seen on the apps page and tested.
   
-File “app-release.apk” included in files for project upload.
+File “app-release.apk” included in files for project upload in the zip file, in the following path: \d308-mobile-application-development-android\app\release\
 
 Section F:
 Readme file created from this (current) document. Per instructions, the following information is included:
