@@ -36,4 +36,7 @@ public interface ExcursionDao {
 
     @Delete
     void delete(Excursion excursion);
+
+    @Query("SELECT COUNT(*) FROM excursion WHERE vacationId = :vacationId")
+    int countExcursionsForVacation(int vacationId);
 }

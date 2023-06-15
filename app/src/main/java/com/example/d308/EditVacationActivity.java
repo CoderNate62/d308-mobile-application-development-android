@@ -147,21 +147,17 @@ public class EditVacationActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Vacation deletedVacation = new Vacation(vacationId, null, null, null, null, false);
-                vacationViewModel.delete(deletedVacation);
-
+                vacationViewModel.deleteVacationIfNoExcursions(deletedVacation);
                 // Show a toast message
-                Toast.makeText(EditVacationActivity.this, "Vacation deleted", Toast.LENGTH_SHORT).show();
-
-                // Create an intent for the new activity
+                // Toast.makeText(EditVacationActivity.this, "Vacation deleted", Toast.LENGTH_SHORT).show();
+                // The toast above will not always be relevant as the vacation may not be deleted.
                 Intent intent = new Intent(EditVacationActivity.this, VacationListActivity.class);
-
                 // Start the new activity
                 startActivity(intent);
-
-                // Make sure to call finish() after starting the new activity if you want this one to close
                 finish();
             }
         });
+
     }
 
     private void showDatePickerDialog(View v, boolean isStartDate) {

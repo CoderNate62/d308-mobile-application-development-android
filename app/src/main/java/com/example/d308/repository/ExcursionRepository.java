@@ -16,6 +16,10 @@ public class ExcursionRepository {
     private ExcursionDao excursionDao;
     private LiveData<List<Excursion>> allExcursions;
 
+    public int countExcursionsForVacation(int vacationId) {
+        return excursionDao.countExcursionsForVacation(vacationId);
+    }
+
     public ExcursionRepository(Application application) {
         AppDatabase database = AppDatabase.getInstance(application);
         excursionDao = database.excursionDao();

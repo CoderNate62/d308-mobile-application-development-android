@@ -71,7 +71,7 @@
             android:id="@+id/button_edit"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Edit Vacation Details" />
+            android:text="Edit or Delete This Vacation" />
 
         <Button
             android:id="@+id/button_share"

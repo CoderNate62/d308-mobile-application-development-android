@@ -159,6 +159,10 @@ public class VacationRepository {
         return vacationDao.getNextVacation(currentDate);
     }
 
+    public int countExcursionsForVacation(int vacationId) {
+        return excursionDao.countExcursionsForVacation(vacationId);
+    }
+
     private static class InsertExcursionAsyncTask extends AsyncTask<Excursion, Void, Void> {
         private ExcursionDao excursionDao;
 

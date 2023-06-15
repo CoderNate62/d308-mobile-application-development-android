@@ -1,7 +1,9 @@
 package com.example.d308;
 
 import android.app.Application;
+import android.os.AsyncTask;
 import android.util.Log;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
@@ -30,6 +32,7 @@ public class VacationViewModel extends AndroidViewModel {
         allVacations = repository.getAllVacations();
         allExcursions = repository.getAllExcursions();
         fetchNextVacation();
+        this.application = application;
     }
 
     public LiveData<List<Vacation>> getAllVacations() {
@@ -77,6 +80,8 @@ public class VacationViewModel extends AndroidViewModel {
         repository.delete(excursion);
     }
 
+    private Application application;  // hold reference to the application
+
     public void logAllVacationIds() {
         allVacations.observeForever(new Observer<List<Vacation>>() {
             @Override
@@ -113,6 +118,32 @@ public class VacationViewModel extends AndroidViewModel {
             }
         });
     }
+
+
+    public int countExcursionsForVacation(int vacationId) {
+        return repository.countExcursionsForVacation(vacationId);
+    }
+
+    public void deleteVacationIfNoExcursions(Vacation vacation) {
+        new AsyncTask<Void, Void, Integer>() {
+            @Override
+            protected Integer doInBackground(Void... voids) {
+                return repository.countExcursionsForVacation(vacation.getId());
+            }
+
+            @Override
+            protected void onPostExecute(Integer count) {
+                if (count == 0) {
+                    repository.delete(vacation);
+                } else {
+                    // Handle case where there are excursions for the vacation
+                    // Show a Toast message
+                    Toast.makeText(application, "Cannot delete vacation, there are excursions attached to it", Toast.LENGTH_LONG).show();
+                }
+            }
+        }.execute();
+    }
+
 
 
 }
